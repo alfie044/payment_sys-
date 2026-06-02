@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Guidance Records System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authView" class="auth-view">
+    <div class="auth-card">
+      <h1>Student Guidance Records System</h1>
+      <p>Login or create an account</p>
+
+      <div class="auth-tabs">
+        <button class="tab active" data-tab="loginForm">Login</button>
+        <button class="tab" data-tab="registerForm">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active">
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="password" name="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+
+      <form id="registerForm" class="auth-form">
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="password" name="password" placeholder="Password" required />
+        <button type="submit">Register</button>
+      </form>
+
+      <div class="note">
+        Demo flow: register a user account first, then log in. Admin can manage students, guidance records, and user accounts.
+      </div>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <h2>Menu</h2>
+      <button data-section="dashboard">Dashboard</button>
+      <button data-section="home">Home</button>
+      <button data-section="students">Student Records</button>
+      <button data-section="guidance">Guidance Records</button>
+      <button data-section="users" class="admin-only">User Accounts</button>
+      <button id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Student Guidance Records System</h1>
+          <p id="sessionText">Loading...</p>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="grid stats">
+          <div class="stat-card">
+            <h3>Total Students</h3>
+            <h1 id="countStudents">0</h1>
+          </div>
+          <div class="stat-card">
+            <h3>Total Guidance Records</h3>
+            <h1 id="countGuidance">0</h1>
+          </div>
+          <div class="stat-card">
+            <h3>Total Users</h3>
+            <h1 id="countUsers">0</h1>
+          </div>
+        </div>
+      </section>
+
+      <section id="home" class="section">
+        <div class="card">
+          <h2>Add / Update Student Profile</h2>
+          <form id="studentForm" class="grid form-grid">
+            <input type="hidden" name="id" />
+            <input type="text" name="full_name" placeholder="Full Name" required />
+            <input type="date" name="birthday" required />
+            <select name="sex" required>
+              <option value="">Sex</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+            <input type="text" name="grade_section" placeholder="Grade & Section" required />
+            <input type="text" name="lrn" placeholder="LRN" required />
+            <button type="submit" class="primary">Save Student</button>
+            <button type="button" id="resetStudentBtn" class="secondary">Clear</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>My Saved Student Profile</h2>
+          <div id="myProfile" class="profile-box">No profile loaded.</div>
+        </div>
+      </section>
+
+      <section id="students" class="section">
+        <div class="card">
+          <h2>Student Records</h2>
+          <div class="grid filter-grid">
+            <input id="searchStudents" type="text" placeholder="Search by Name or LRN" />
+            <input id="filterGrade" type="text" placeholder="Filter by Grade & Section" />
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Birthday</th>
+                <th>Sex</th>
+                <th>Grade & Section</th>
+                <th>LRN</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="guidance" class="section">
+        <div class="card">
+          <h2>Add Guidance Record</h2>
+          <form id="guidanceForm" class="grid form-grid">
+            <input type="text" name="student_lrn" placeholder="Student LRN" required />
+            <textarea name="note" placeholder="Guidance note / action taken" required></textarea>
+            <button type="submit" class="primary">Save Guidance Record</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Guidance Logs</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>LRN</th>
+                <th>Note</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="guidanceTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="users" class="section admin-only">
+        <div class="card">
+          <h2>User Accounts</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

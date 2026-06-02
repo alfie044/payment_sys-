@@ -1,0 +1,25 @@
+# Environment files
+.env
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies / build outputs
+node_modules/
+dist/
+build/
+
+# Local database exports / backups
+*.sql.bak
+*.sqlite
+*.db
+
+# Composer
+/vendor/
+
+# XAMPP / runtime files
+*.tmp
